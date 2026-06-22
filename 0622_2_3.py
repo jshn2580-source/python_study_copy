@@ -11,6 +11,9 @@ pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_va
 
 daily_total_articles = pivot_df.sum(axis=1) #날짜 기사합산 시리즈
 
+print(f"""{daily_total_articles}
+           자아 확인해봐요!!!!""")
+
 average_daily_articles = daily_total_articles.mean() # 평균
 
 print("=== [콘솔 확인] 하루 평균 기사 발행량 ===")
@@ -35,9 +38,9 @@ print("=== [콘솔 확인] 날짜 결합 및 시리즈 생성 진행 ===")
 for date, count in daily_total_articles.items():
     # 새로운 그룹의 시작점 지정
     if current_group_start is None:
-        current_group_start = date
+        current_group_start = date   #선택적으로 저장
         
-    current_sum += count
+    current_sum += count  #누적
     
     # 더하고 있는 값이 평균보다 커지면, 만약 마지막의 기사수가 평균보다 작은 경우는 
     # 아래 if식으로 처리하고 있음
@@ -46,7 +49,11 @@ for date, count in daily_total_articles.items():
         # 딕셔너리의 날짜를 index로, 합산된 기사수를 value로 넣어준다.
         # 그리고 다음 작업을 위해 초기화
         current_group_start = None
-        current_sum = 0
+        current_sum = 0 
+
+print(f""" {combined_data}
+            마지막 value값 확인하기 바람
+      """)        
 
 # 자투리 날짜 처리 index는 저장상태임, value는 아직 저장되지 않은 상태이므로, 마지막에 한 번 더 처리
 if current_group_start is not None:

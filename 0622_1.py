@@ -19,3 +19,4 @@ df_clean = df[['일자', '통합 분류1']].dropna()
 pivot_df = df_clean.groupby(['일자', '통합 분류1']).size().unstack(fill_value=0)
 
 print(pivot_df.head())  # 피벗 테이블 구조 확인
+

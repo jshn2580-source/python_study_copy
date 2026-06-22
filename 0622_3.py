@@ -15,8 +15,13 @@ plt.rc('font', family='Malgun Gothic')
 plt.rcParams['axes.unicode_minus'] = False
 
 daily_total_articles = pivot_df.sum(axis=1) #총 기사 수
+
+print(f"{daily_total_articles} 시리즈")
+
 total_articles = daily_total_articles.sum()  
-target_chunks = 30                           
+print(f"총합계건수 : {total_articles} ")
+
+target_chunks = 12                           
 
 
 visual_threshold = total_articles / target_chunks
@@ -51,7 +56,7 @@ if current_group_start is not None:
 pivot_df['결합_일자'] = pivot_df.index.map(date_mapping)
 compressed_df = pivot_df.groupby('결합_일자').sum()
 
-print(pivot_df)
+print(compressed_df)
 
 # ====================================================
 # 2. 전체 기간 기준 상위 3개 카테고리만 추출 및 비율 변환
